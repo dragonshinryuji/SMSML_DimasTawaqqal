@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 5s  # Ambil data setiap 5 detik
+
+scrape_configs:
+  - job_name: 'prometheus'  # Monitor Prometheus itu sendiri
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: 'ml_exporter'  # ← Exporter model Anda
+    static_configs:
+      - targets: ['localhost:8000']  # ← Port exporter
